@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <title>Parse CSV with PapaParse</title>
+</head>
+<body>
+    <input type="file" id="fileInput" accept=".csv" />
+    <pre id="output"></pre>
+
+    <div class="step-card">
+        <h2>Étape 2: Configurer le nettoyage</h2>
+        <div class="step-divider"></div>
+
+        <div class="checkboxes-grid">
+            <label class="checkbox-item"><input type="checkbox" checked id="doublonsInput"> ✓ Supprimer les doublons</label>
+            <label class="checkbox-item"><input type="checkbox" checked id="spaceInput"> ✓ Supprimer les espaces superflus</label>
+            <label class="checkbox-item"><input type="checkbox" checked id="manageValues"> ✓ Gérer les valeurs manquantes</label>
+            <label class="checkbox-item"><input type="checkbox" checked> ✓ Détecter et convertir les types</label>
+            <label class="checkbox-item"><input type="checkbox" checked> ✓ Valider les formats</label>
+        </div>
+
+        <div class="sub-panel">
+            <h3>Gestion des valeurs manquantes</h3>
+            <label class="radio-item"><input type="radio" name="missing" id="lineWithoutValues"> Supprimer les lignes avec valeurs manquantes</label>
+            <label class="radio-item"><input type="radio" name="missing" checked id="replaceByVoid"> Remplacer par chaîne vide</label>
+            <label class="radio-item"><input type="radio" name="missing" id="replaceByValue"> Remplacer par 0 (numérique) ou vide (texte)</label>
+        </div>
+
+        <button class="btn-clean">Nettoyer les données</button>
+    </div>
+
+    <table>
+        <thead>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <div class="step-card">
+        <h2>Étape 3: Télécharger les données</h2>
+        <div class="step-divider"></div>
+
+        <div class="download-info">
+            <div class="info-item">
+            <span class="info-label">Fichier</span>
+            <span class="info-value" id="fileName">aucun fichier chargé</span>
+            </div>
+            <div class="info-item">
+            <span class="info-label">Lignes traitées</span>
+            <span class="info-value" id="rowCount">—</span>
+            </div>
+            <div class="info-item">
+            <span class="info-label">Colonnes</span>
+            <span class="info-value" id="colCount">—</span>
+            </div>
+        </div>
+
+        <div class="format-grid">
+            <label class="checkbox-item"><input type="radio" name="format" checked> CSV (.csv)</label>
+            <label class="checkbox-item"><input type="radio" name="format"> JSON (.json)</label>
+            <label class="checkbox-item"><input type="radio" name="format"> Excel (.xlsx)</label>
+        </div>
+
+        <button class="btn-download" id="btnDownload">⬇ Télécharger les données nettoyées</button>
+    </div>
+
+    <script type="module" src="/src/core/button.js"></script>
+</body>
+</html>
